@@ -51,3 +51,21 @@ def test_chances_add_up(frame, name):
         assert win.sum() == pytest.approx(1)
         assert podium.sum() == pytest.approx(3)
         assert (podium >= win - 1e-9).all() and podium.max() <= 1 + 1e-9
+
+
+def test_ant_farm_trees_match_the_model():
+    """Walking the exported trees by hand gives the same scores as XGBoost."""
+    import colony
+    data, model = colony.colony(features.build(2023, 2024), 2024)
+    assert {r["season"] for r in data["races"]} == {2023, 2024}
+
+    def walk(tree, clues):
+        while isinstance(tree, list):
+            tree = tree[2] if np.float32(clues[tree[0]]) < np.float32(tree[1]) else tree[3]
+        return tree
+
+    rows = data["races"][-1]["rows"]
+    by_hand = np.array([data["heat"] * sum(walk(t, r[3:]) for t in data["trees"]) for r in rows])
+    import pandas as pd
+    real = model.score(pd.DataFrame([r[3:] for r in rows], columns=data["clues"]))
+    np.testing.assert_allclose(by_hand - by_hand.mean(), real - real.mean(), atol=1e-5)

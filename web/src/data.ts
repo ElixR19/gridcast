@@ -4,7 +4,7 @@ export type Why = Record<string, number>
 export type Entry = {
   id: string; name: string; code: string; team: string
   quali?: number; grid?: number; finish?: number; dnf?: boolean
-  before: number; beforePodium: number; pole: number; whyBefore: Why
+  before: number; beforePodium: number; pole: number; whyBefore: Why; risk: number
   win?: number; podium?: number; why?: Why
 }
 export type Race = {
@@ -38,10 +38,41 @@ export type Site = {
   record: Record<string, Record_>
   calibration: { said: number; happened: number; count: number }[]
   facts: { circuit: string | null; text: string }[]
+  replays: Record<string, number[]>; sprints: number[]
+}
+export type LapCar = {
+  id: string; name: string; code: string; number: string; team: string
+  grid: number; finish: number; status: string; dnf: boolean
+  /** Seconds since the start at which each lap was finished. */
+  laps: number[]
+  tyres: [compound: string, from: number, to: number, age: number][]
+  stops: [lap: number, still: number | null, lane: number | null][]
+}
+export type LapRace = {
+  season: number; round: number; race: string; date: string; circuit: string; cars: LapCar[]
+  cautions: [kind: 'SC' | 'VSC' | 'RED', from: number, to: number][]
+  weather: { air: number | null; track: number | null; rain: boolean }
+}
+export type Shape = [x: number, y: number][]
+export type Track = {
+  shape: Shape | null; timed: { safety: boolean; rain: boolean; stops: number }[]
+  past: { season: number; round: number; race: string; id: string; name: string; team: string; grid: number; laps: number; pole: string | null }[]
 }
 
 export const SiteContext = createContext<Site>(null!)
 export const useSite = () => useContext(SiteContext)
+
+/** Small things kept on the visitor's own device. Falls back to memory where storage is blocked. */
+const memory: Record<string, string> = {}
+export function remember(key: string, value: unknown) {
+  memory[key] = JSON.stringify(value)
+  try { localStorage.setItem(`gridcast.${key}`, memory[key]) } catch { /* private window or a sandboxed preview */ }
+}
+export function recall<T>(key: string, fallback: T): T {
+  let text: string | null | undefined = memory[key]
+  try { text ??= localStorage.getItem(`gridcast.${key}`) } catch { /* as above */ }
+  try { return text ? JSON.parse(text) : fallback } catch { return fallback }
+}
 
 const cache = new Map<string, Promise<unknown>>()
 export function getJson<T>(name: string): Promise<T> {
@@ -70,6 +101,7 @@ export const slug = (id: string) => id.replaceAll('_', '-')
 export const surname = (name: string) => name.split(' ').slice(1).join(' ').replace('Kimi ', '')
 // Nothing is impossible or certain in a forecast, so the ends read <1% and >99%.
 export const pct = (p: number) => (p < 0.01 ? '<1%' : p > 0.99 ? '>99%' : `${Math.round(p * 100)}%`)
+export const code = (name: string) => surname(name).normalize('NFD').replace(/[^a-z]/gi, '').slice(0, 3).toUpperCase()
 export const num = (n: number) => n.toLocaleString('en-GB', { maximumFractionDigits: 1 })
 
 const day = (iso: string) => new Date(`${iso}T12:00:00`) // noon, so no time zone moves the date

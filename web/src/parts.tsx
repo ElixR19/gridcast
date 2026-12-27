@@ -66,7 +66,7 @@ export function Stat({ value, label, children }: { value: ReactNode; label: stri
   return <div className="stat"><strong>{value}</strong><span>{label}</span>{children}</div>
 }
 
-function useWidth() {
+export function useWidth() {
   const ref = useRef<HTMLDivElement>(null)
   const [width, set] = useState(0)
   useEffect(() => {

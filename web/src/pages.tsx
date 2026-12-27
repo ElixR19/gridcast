@@ -3,6 +3,7 @@ import {
   daysUntil, longDate, num, pct, shortDate, slug, surname, useJson, useSite,
   type Entry, type Race, type Record_, type Site,
 } from './data'
+import { Cabinets } from './arcade'
 import { Car, Grandstand, Icon, StartLights } from './pixels'
 import { Bar, Chip, DriverLink, PointsChart, Reasons, StartingGrid, Stat, Tabs, type Line } from './parts'
 
@@ -11,7 +12,7 @@ const winChance = (d: Entry) => d.win ?? d.before
 const winnerOf = (r: Race) => r.drivers.find(d => d.finish === 1)!
 const sum = (rows: Record_[], key: keyof Record_) => rows.reduce((n, r) => n + r[key], 0)
 
-function Section({ title, intro, children, tone }: { title: string; intro?: ReactNode; children: ReactNode; tone?: string }) {
+export function Section({ title, intro, children, tone }: { title: string; intro?: ReactNode; children: ReactNode; tone?: string }) {
   return (
     <section className="band">
       <div className={`wrap panel ${tone ?? ''}`}>
@@ -23,7 +24,7 @@ function Section({ title, intro, children, tone }: { title: string; intro?: Reac
   )
 }
 
-function Head({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
+export function Head({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
   return (
     <header className="band head"><Grandstand />
       <div className="wrap"><h1>{title}</h1>{intro && <p className="intro">{intro}</p>}{children}</div>
@@ -31,7 +32,7 @@ function Head({ title, intro, children }: { title: string; intro?: ReactNode; ch
   )
 }
 
-function Waiting({ failed }: { failed?: boolean }) {
+export function Waiting({ failed }: { failed?: boolean }) {
   return <div className="band"><p className="wrap panel">{failed ? 'These results did not load. Reload the page to try again.' : 'Loading…'}</p></div>
 }
 
@@ -54,6 +55,7 @@ export function Home() {
   return (
     <>
       {next && <Hero site={site} next={next} />}
+      <section className="band"><div className="wrap"><h2 className="marquee">Enter the arcade</h2><Cabinets small /></div></section>
       <Section tone="green" title={`The model called ${now.hits} of ${now.races} winners in ${season}`}
         intro={`That is its pick after qualifying. Always picking the car that starts first would have got ${now.gridHits}.`}>
         <Season season={season} />
@@ -228,7 +230,7 @@ function story(race: Race) {
 }
 
 function RaceView({ race }: { race: Race }) {
-  const { circuits, facts } = useSite()
+  const { circuits, facts, replays } = useSite()
   const late = race.drivers[0].win !== undefined
   const [stage, setStage] = useState<'before' | 'after'>(late ? 'after' : 'before')
   const [open, setOpen] = useState<string | null>(null)
@@ -273,6 +275,8 @@ function RaceView({ race }: { race: Race }) {
           <li key={d.id}><div><DriverLink {...d} /><b>{pct(d.pole)}</b><Bar value={d.pole} max={pole[0].pole} /></div></li>
         ))}</ol>
       </Section>
+      {replays[race.season]?.includes(race.round) && <Section tone="green" title="Relive it"><p>
+        <a className="more" href={`#replay-${race.season}-${race.round}`}>Watch the replay</a></p><p><a className="more" href={`#tyres-${race.season}-${race.round}`}>See the tyre strategies</a></p></Section>}
       {track.length > 0 && <Section tone="violet" title={`About ${c.short}`}><ul className="facts">{track.map(f => <li key={f.text}>{f.text}</li>)}</ul></Section>}
     </>
   )
@@ -400,7 +404,7 @@ export function DriverPage({ id }: { id: string }) {
       <header className="band head profile"><Grandstand /><div className="wrap">
         <div><h1>{d.name}</h1>
           <p className="intro">{[d.racing ? <a key="t" href={`#team-${slug(d.team)}`}>{teams[d.team].name}</a> : 'No race seat next season', d.nationality].map((x, i) => <span key={i}>{i ? ' · ' : ''}{x}</span>)}
-            {ahead && next && <><br />{pct(winChance(ahead))} to win the {next.race}</>}</p></div>
+            {ahead && next && <><br />{pct(winChance(ahead))} to win the {next.race}</>}{d.racing && <><br /><a href={`#versus-${slug(id)}`}>Compare with another driver</a></>}</p></div>
         <Car colour={teams[d.team].colour} number={d.number} />
       </div></header>
       <div className="band"><div className="wrap panel">

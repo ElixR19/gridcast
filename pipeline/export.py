@@ -12,7 +12,9 @@ from datetime import datetime, timezone
 
 import numpy as np
 
+import colony
 import facts
+import tracks
 from features import RAW, announced, build, calendar, load
 from model import train
 
@@ -44,7 +46,8 @@ def predict(past, field):
         cols |= {"win": late.win(field), "podium": late.podium(field), "why": why(late, field)}
     rows = []
     for i, d in enumerate(field.to_dict("records")):
-        row = {"id": d["driver"], "name": d["name"], "code": d["code"], "team": d["constructor"]}
+        row = {"id": d["driver"], "name": d["name"], "code": d["code"], "team": d["constructor"],
+               "risk": round(float(d["drv_dnf"]), 3)}
         if not d["upcoming"]:
             row |= {"quali": int(d["quali_pos"]), "grid": int(d["grid_pos"]), "finish": int(d["finish"]), "dnf": bool(d["dnf"])}
         elif d["has_quali"]:
@@ -226,6 +229,8 @@ def main():
                      "drivers": progression(now, sprints, "Driver"), "teams": progression(now, sprints, "Constructor")},
         "record": {s: record(r) for s, r in predicted.items() if any(not x["upcoming"] for x in r)},
         "calibration": calibration([r for rs in predicted.values() for r in rs]),
+        "replays": tracks.write_laps(OUT),
+        "sprints": [int(r["round"]) for r in load(season, "sprint")],
         "facts": facts.season_facts(history, this_quali, season) + facts.circuit_facts(history),
     }
     OUT.mkdir(parents=True, exist_ok=True)
@@ -234,6 +239,8 @@ def main():
         done = [r for r in races if not r["upcoming"]]
         if done:
             (OUT / f"races-{s}.json").write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
+    (OUT / "tracks.json").write_text(json.dumps(tracks.tracks(history, qualifying), ensure_ascii=False), encoding="utf-8")
+    colony.write(season, coming, OUT)
     print(f"{season} season, next race: {ahead and ahead['race']} {ahead and ahead['date']} -> {OUT}")
 
 

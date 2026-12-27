@@ -4,10 +4,23 @@ Race win and pole predictions for motor racing fans, scored after every race. Bu
 
 ![The home page, with a pixel art grandstand and the predicted starting grid](docs/home.png)
 
+**Predictions**
+
 - **Forecasts** for the next race: chances of winning, a podium and pole, and what helps or hurts each driver
 - **Scorecard** of every prediction since 2022 next to what happened
-- **Standings** with the title fight race by race
-- **Driver, team and car pages**, and fun facts worked out from the results
+- **Standings**, plus driver, team, car and track pages, and fun facts worked out from the results
+
+**The arcade**
+
+- **Ant farm:** watch a race travel through the model, in training and then in a test it has never seen
+- **What-if machine:** drag the cars around the grid and the model predicts again
+- **Race replay:** every car on the real track shape, with the lap chart and a commentary
+- **Tyre wall:** every team's tyre strategy for the same races
+- **Driver select:** put any two drivers head to head
+- **Beat the model:** ten real races with the year hidden, you against the model
+- **Title simulator:** plays the rest of the season 10,000 times
+
+![The ant farm, with race data falling through the layers of a small neural network](docs/ant-farm.png)
 
 ## How the predictions work
 
@@ -28,6 +41,13 @@ Settings were chosen on 2022 to 2025, and 2026 was kept back as the test. From 2
 
 **Known limits:** no weather, practice times or upgrades, so forecasts before qualifying are weak. Until the official grid is out, qualifying order stands in for it, so grid penalties are missed.
 
+## How the ant farm works
+
+It has two colonies, and both really run in the browser.
+
+- **The trees** are the kind of model behind the site's after-qualifying forecasts. This one is trained on seasons before 2026 and tested on 2026. `pipeline/colony.py` saves all of its trees, and a test checks that the page and XGBoost give the same scores.
+- **The network** is there to teach. It is a small neural network with a two-number embedding for every driver and team, trained live from a new random start each time (`web/src/brain.ts`). It does not make the site's forecasts.
+
 ## Run it
 
 Needs Python 3.12 and Node 22.
@@ -35,11 +55,13 @@ Needs Python 3.12 and Node 22.
 ```bash
 pip install -r requirements.txt
 python pipeline/fetch.py 2014 2026   # skips seasons already in data/raw
+python pipeline/fetch_laps.py 2023 2026   # lap times and tyres, skips races already in data/laps
 python pipeline/export.py
 python -m pytest
 
 cd web
 npm install
+npm test
 npm run dev
 ```
 
@@ -55,6 +77,6 @@ npm run dev
 
 ## Credits
 
-Results come from Jolpica under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), so this site must stay non-commercial.
+Results come from [Jolpica](https://github.com/jolpica/jolpica-f1). Lap times, tyres, safety cars and track shapes come from [OpenF1](https://openf1.org), which starts in 2023. Both are shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/), so this site must stay non-commercial.
 
 This project is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.

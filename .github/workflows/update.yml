@@ -36,9 +36,12 @@ jobs:
         run: |
           python pipeline/fetch.py 2014 "$(date +%Y)"
           python pipeline/fetch.py "$(date +%Y)" "$(date +%Y)" --refresh
+      - name: Get the latest lap times
+        run: python pipeline/fetch_laps.py "$(date +%Y)" "$(date +%Y)"
+        continue-on-error: true    # the site still works without the newest replay
       - name: Predict and write the site data
         run: python pipeline/export.py
-      - run: npm ci && npm run build
+      - run: npm ci && npm test && npm run build
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
         with: { path: web/dist }
