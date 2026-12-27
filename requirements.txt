@@ -4,3 +4,4 @@ scipy
 requests
 pytest
 xgboost
+scikit-learn
