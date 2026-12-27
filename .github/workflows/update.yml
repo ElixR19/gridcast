@@ -1,0 +1,46 @@
+name: Update and publish the site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '20 6 * * *'         # every morning
+    - cron: '20 */2 * * 6,0'     # every two hours at weekends, to catch qualifying and the race
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    if: vars.PUBLISH == 'true'    # off until this repository variable is set, see the README
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12', cache: pip }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: web/package-lock.json }
+      - run: pip install -r requirements.txt
+      - run: python -m pytest -q
+      - name: Get the latest results
+        run: |
+          python pipeline/fetch.py 2014 "$(date +%Y)"
+          python pipeline/fetch.py "$(date +%Y)" "$(date +%Y)" --refresh
+      - name: Predict and write the site data
+        run: python pipeline/export.py
+      - run: npm ci && npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: web/dist }
+      - id: deploy
+        uses: actions/deploy-pages@v4

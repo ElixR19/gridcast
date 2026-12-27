@@ -1,0 +1,92 @@
+{
+  "race_after_quali/winner": {
+    "params": {
+      "max_depth": 2,
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "min_child_weight": 10
+    },
+    "heat": 1,
+    "logloss": 1.107
+  },
+  "race_after_quali/ranker": {
+    "params": {
+      "max_depth": 2,
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "min_child_weight": 10
+    },
+    "heat": 2,
+    "logloss": 1.065
+  },
+  "race_after_quali/position": {
+    "params": {
+      "max_depth": 2,
+      "n_estimators": 100,
+      "learning_rate": 0.03,
+      "min_child_weight": 1
+    },
+    "heat": 1,
+    "logloss": 1.258
+  },
+  "race_before_weekend/winner": {
+    "params": {
+      "max_depth": 3,
+      "n_estimators": 300,
+      "learning_rate": 0.03,
+      "min_child_weight": 10
+    },
+    "heat": 1,
+    "logloss": 1.526
+  },
+  "race_before_weekend/ranker": {
+    "params": {
+      "max_depth": 1,
+      "n_estimators": 300,
+      "learning_rate": 0.1,
+      "min_child_weight": 1
+    },
+    "heat": 2,
+    "logloss": 1.399
+  },
+  "race_before_weekend/position": {
+    "params": {
+      "max_depth": 2,
+      "n_estimators": 100,
+      "learning_rate": 0.03,
+      "min_child_weight": 10
+    },
+    "heat": 1,
+    "logloss": 1.529
+  },
+  "pole/winner": {
+    "params": {
+      "max_depth": 1,
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "min_child_weight": 10
+    },
+    "heat": 1,
+    "logloss": 1.641
+  },
+  "pole/ranker": {
+    "params": {
+      "max_depth": 2,
+      "n_estimators": 100,
+      "learning_rate": 0.1,
+      "min_child_weight": 10
+    },
+    "heat": 2,
+    "logloss": 1.637
+  },
+  "pole/position": {
+    "params": {
+      "max_depth": 1,
+      "n_estimators": 300,
+      "learning_rate": 0.1,
+      "min_child_weight": 10
+    },
+    "heat": 0.5,
+    "logloss": 1.679
+  }
+}

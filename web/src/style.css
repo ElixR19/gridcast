@@ -1,0 +1,190 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d0b1f;
+  --panel: #17142f;
+  --deep: #0f0d24;
+  --line: #3a3570;
+  --ink: #f4f2ff;
+  --soft: #b9b4dd;
+  --gold: #ffd36b; --cyan: #4de3ff; --pink: #ff6f9f; --green: #7bf0a0; --violet: #b69bff;
+  --accent: var(--cyan);
+  --asphalt: #45465a;
+  --pixel: 'Jersey 15', 'Rubik', sans-serif;
+}
+* { box-sizing: border-box; min-width: 0; border-radius: 0 }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 Rubik, system-ui, sans-serif; overflow-x: clip; -webkit-text-size-adjust: 100% }
+h1, h2, h3 { font-family: var(--pixel); font-weight: 400; line-height: 1; margin: 0; text-wrap: balance; letter-spacing: .01em }
+h1 { font-size: clamp(40px, 6vw, 64px); color: var(--gold); text-shadow: 0 4px 0 #0008 }
+h2 { font-size: clamp(32px, 4vw, 42px); color: var(--accent) }
+h3 { font-size: 28px; margin: 32px 0 12px }
+p { margin: 0 0 14px; max-width: 68ch }
+a { color: inherit; text-underline-offset: 4px }
+ul, ol { list-style: none; margin: 0; padding: 0 }
+small { display: block; color: var(--soft); font-size: 14px }
+button, select { font: inherit; color: inherit }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
+.loading { padding: 40px 5vw }
+.band { padding: 16px max(4vw, 16px) }
+.band:last-of-type { padding-bottom: 48px }
+.wrap { max-width: 1140px; margin: 0 auto }
+.scroll { overflow-x: auto }
+.intro { font-size: 18px; margin: 10px 0 20px }
+.more { font: 22px/1 var(--pixel); color: var(--accent) }
+.icon { width: 18px; height: 18px; flex: none }
+
+/* Panels have stepped pixel corners: four hard shadows that leave the corners empty. */
+.panel { --edge: color-mix(in srgb, var(--accent) 55%, var(--panel)); background: color-mix(in srgb, var(--accent) 5%, var(--panel)); padding: clamp(20px, 3vw, 36px); box-shadow: 0 -4px 0 var(--edge), 4px 0 0 var(--edge), 0 4px 0 var(--edge), -4px 0 0 var(--edge) }
+.gold { --accent: var(--gold) } .pink { --accent: var(--pink) } .green { --accent: var(--green) } .violet { --accent: var(--violet) }
+
+.button { display: inline-flex; align-items: center; min-height: 50px; padding: 4px 22px 8px; background: var(--gold); color: #1c1400; font: 26px/1 var(--pixel); text-decoration: none; border: 0; cursor: pointer; box-shadow: inset 0 -7px 0 #b98412, inset 0 4px 0 #fff3c4, 0 0 0 4px #07060f }
+.button:hover { background: #ffe08f }
+.button:active { box-shadow: inset 0 -3px 0 #b98412, 0 0 0 4px #07060f; transform: translateY(3px) }
+.big { justify-content: center; width: 100%; min-height: 72px; font-size: 34px }
+
+nav { position: relative; z-index: 1; display: flex; align-items: stretch; background: var(--deep); padding: 0 max(4vw, 16px); border-bottom: 4px solid var(--line) }
+nav .scroll { display: flex; scrollbar-width: none }
+nav a { flex: none; display: flex; align-items: center; gap: 10px; min-height: 58px; padding: 6px 16px 0; color: var(--soft); font: 23px/1 var(--pixel); text-decoration: none; border-bottom: 6px solid transparent }
+nav a:hover { color: var(--ink) }
+nav .scroll a[aria-current] { background: #221d47; color: var(--gold); border-color: var(--gold) }
+nav .logo { font: 16px/1 'Press Start 2P', var(--pixel); color: var(--ink); padding-left: 0; text-shadow: 2px 0 var(--pink), -2px 0 var(--cyan) }
+
+.hero, .head { position: relative; isolation: isolate }
+.stand { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; image-rendering: pixelated }
+.head { padding-block: clamp(36px, 5vw, 64px); border-bottom: 4px solid var(--line); margin-bottom: 20px }
+.head::after, .track::before, .track::after { content: ''; position: absolute; inset: auto 0 0; height: 12px; background: repeating-linear-gradient(90deg, #ff3b3b 0 32px, #fff 32px 64px) }
+.head > .wrap:not(.panel) { position: relative }
+.head h1, .head .intro { width: fit-content; background: #0b0920e6; box-shadow: 0 0 0 10px #0b0920e6 }
+.head .intro { margin: 18px 0 0; font-size: 17px }
+.head .tabs { margin-top: 30px }
+
+.wordmark { max-width: none; margin: 0; text-align: center; padding: clamp(28px, 4vw, 48px) 0 clamp(20px, 3vw, 34px); font: clamp(30px, 7.4vw, 74px)/1 'Press Start 2P', var(--pixel); color: #fff; text-shadow: .06em 0 var(--pink), -.06em 0 var(--cyan), 0 .1em 0 #0009 }
+.hero > .wrap { width: calc(100% - 2 * max(4vw, 16px)) }
+.lead { display: flex; justify-content: space-between; align-items: center; gap: 12px 40px; flex-wrap: wrap }
+.lead .intro { flex: 1 1 340px; margin-bottom: 0 }
+.count { display: grid; grid-template-columns: auto auto; align-items: center; gap: 10px 14px }
+.count strong { font: 76px/.7 var(--pixel); color: var(--cyan) }
+.lights { grid-column: 1 / -1; display: flex; gap: 6px; padding: 7px; background: #07060f; width: fit-content }
+.lights i { width: 20px; height: 20px; background: #ff3b3b; clip-path: polygon(25% 0, 75% 0, 75% 12%, 88% 12%, 88% 25%, 100% 25%, 100% 75%, 88% 75%, 88% 88%, 75% 88%, 75% 100%, 25% 100%, 25% 88%, 12% 88%, 12% 75%, 0 75%, 0 25%, 12% 25%, 12% 12%, 25% 12%); animation: light 7s steps(1) infinite both }
+@keyframes light { 0% { background: #ff3b3b } 64%, 100% { background: #3a1420 } }
+
+.track { position: relative; margin: 28px 0; background: radial-gradient(#50516a 1px, transparent 1.5px) 0 0 / 8px 8px, var(--asphalt); padding: 12px 0 }
+.track::before { inset: 0 0 auto }
+.grid { display: grid; grid-auto-flow: column; grid-template-rows: auto auto; grid-auto-columns: minmax(176px, 1fr); gap: 14px 0; overflow-x: auto; max-width: 1280px; margin: 0 auto; padding: 18px max(11vw, 80px) 18px max(4vw, 24px); scrollbar-color: var(--line) transparent }
+.grid li:nth-child(even) { transform: translateX(34%) }
+.grid a { display: block; color: #fff; text-decoration: none; padding: 6px 8px 0 }
+.grid a > span { display: flex; align-items: baseline; gap: 8px; margin-top: 4px; white-space: nowrap; font: 22px/1 var(--pixel) }
+.grid b { font-weight: 400 }
+.grid strong { font: 32px/1 var(--pixel); color: var(--gold); text-shadow: 0 3px 0 #0007 }
+.grid .car { padding: 9px 4px 9px 9px; background: linear-gradient(#fff, #fff) 0 0 / 5px 100% no-repeat, linear-gradient(#fff, #fff) 0 0 / 34% 5px no-repeat, linear-gradient(#fff, #fff) 0 100% / 34% 5px no-repeat }
+.grid a:hover .car, .cars a:hover .car { animation: rev .3s steps(2) infinite }
+@keyframes rev { 50% { transform: translateX(-4px) } }
+.car { display: block; width: 100%; height: auto }
+.car text { font: 7px var(--pixel); fill: #fff; paint-order: stroke; stroke: #0b0b12; stroke-width: 1.6px }
+
+.calls { display: grid; grid-template-columns: repeat(auto-fill, minmax(98px, 1fr)); gap: 10px; margin: 16px 0 26px }
+.calls a { display: flex; flex-direction: column; justify-content: space-between; min-height: 74px; padding: 10px; background: #3a1a35; color: #ffb3cb; text-decoration: none; font: 19px/1 var(--pixel); box-shadow: inset 0 -5px 0 #0004 }
+.calls .hit { background: #1f5a42; color: #c9ffdb }
+.calls a:hover { filter: brightness(1.25) }
+.yes { color: var(--green) } .no { color: var(--pink) }
+.yes .icon, .no .icon { width: 14px; height: 14px; margin-right: 4px; vertical-align: -1px }
+
+.chart { position: relative; margin: 20px 0 }
+.chart svg { display: block; touch-action: pan-y; font: 17px var(--pixel); fill: var(--soft) }
+.rule { stroke: #2c2856; stroke-dasharray: 4 4 } .cross { stroke: var(--ink); stroke-dasharray: 4 4 }
+.chart .end { fill: var(--ink); font-size: 18px }
+.readout { position: absolute; top: 6px; background: var(--deep); box-shadow: 0 0 0 3px var(--line); padding: 10px 14px; font-size: 14px; pointer-events: none; display: grid; gap: 2px }
+.readout b { font: 20px/1.1 var(--pixel); color: var(--gold) }
+.readout span { display: flex; align-items: center } .readout em { margin-left: auto; padding-left: 20px; font-style: normal; font-weight: 700 }
+
+.fact p { font: clamp(28px, 3.8vw, 40px)/1.08 var(--pixel); margin: 14px 0 24px; max-width: 30em; min-height: 2.2em; text-wrap: balance }
+.row { display: flex; align-items: center; gap: 24px; flex-wrap: wrap }
+.facts { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; margin-top: 18px }
+.panel > .facts:first-child { margin-top: 0 }
+.facts li { font-size: 17px; line-height: 1.45; background: var(--deep); padding: 16px 18px; border-top: 5px solid var(--accent) }
+.facts li:nth-child(4n+2) { border-color: var(--pink) } .facts li:nth-child(4n+3) { border-color: var(--green) } .facts li:nth-child(4n) { border-color: var(--gold) }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 10px }
+.tabs button { min-height: 46px; padding: 2px 16px 6px; background: #2a2556; color: var(--ink); border: 0; font: 23px/1 var(--pixel); cursor: pointer; box-shadow: inset 0 -5px 0 #0005, 0 0 0 3px #07060f }
+.tabs button:hover { background: #3a3375 }
+.tabs [aria-pressed=true] { background: var(--cyan); color: #06222a; box-shadow: inset 0 -5px 0 #1a93ab, 0 0 0 3px #07060f }
+.pick { display: grid; gap: 8px; max-width: 440px; margin-left: -10px; margin-top: 30px; padding: 12px; background: #0b0920e6; font: 22px/1 var(--pixel) }
+.pick select { min-height: 48px; padding: 8px 12px; background: var(--deep); border: 3px solid var(--cyan); width: 100%; font: 16px Rubik, sans-serif }
+
+.chip { display: inline-block; flex: none; width: 10px; height: 20px; margin-right: 10px; vertical-align: -4px }
+.who { display: inline-flex; align-items: center }
+.list li { display: grid; grid-template-columns: 76px 1fr auto; gap: 14px; padding: 13px 0; border-bottom: 2px dashed #2c2856 }
+.when { font: 22px/1.1 var(--pixel); color: var(--cyan) } .what a { color: var(--gold); font-weight: 700 } .tag { font: 20px/1.1 var(--pixel); color: var(--pink) } .tag a { color: var(--gold) }
+table { width: 100%; border-collapse: collapse }
+th { text-align: left; font: 19px/1.1 var(--pixel); color: var(--soft); vertical-align: bottom }
+th, td { padding: 10px 16px 10px 0; border-bottom: 2px dashed #2c2856 }
+.n { text-align: right; padding-right: 0 }
+
+.odds { margin-top: 8px }
+.odds > li { border-bottom: 2px dashed #2c2856 }
+.odds button, .odds li > div:not(.detail), .odds .heads { display: grid; grid-template-columns: minmax(150px, 230px) 56px 1fr 70px 56px; align-items: center; gap: 12px; width: 100%; min-height: 48px; padding: 5px 0; background: none; border: 0; text-align: left; font-variant-numeric: tabular-nums }
+.odds button { cursor: pointer } .odds button:hover, .odds [aria-expanded=true] { background: #2a255680 }
+.odds b { font: 26px/1 var(--pixel); color: var(--gold) }
+.odds .heads { min-height: 0; font: 19px/1.1 var(--pixel); color: var(--soft) }
+.odds button > :nth-child(n+4), .odds .heads > :nth-child(n+4) { text-align: right }
+.odds.small li > div { grid-template-columns: minmax(150px, 230px) 56px 1fr }
+.won { font: 26px/1 var(--pixel); color: var(--green) }
+/* Bars are cut into blocks, like an old game's energy meter. */
+.bar { position: relative; display: block; height: 16px; background: #2a2556; --blocks: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 10px); mask: var(--blocks); -webkit-mask: var(--blocks) }
+.bar i { display: block; height: 100%; background: var(--accent); box-shadow: inset 0 -5px 0 #0004 }
+.detail { padding: 8px 0 18px; max-width: 660px }
+.detail p { font-size: 15px; color: var(--soft); margin: 12px 0 0 }
+.why li { display: grid; grid-template-columns: 170px 1fr 120px; align-items: center; gap: 12px; padding: 4px 0 }
+.swing { position: relative; height: 16px; background: linear-gradient(var(--soft), var(--soft)) center / 2px 100% no-repeat }
+.swing i { position: absolute; left: 50%; top: 0; height: 100%; background: var(--green); box-shadow: inset 0 -5px 0 #0004 }
+.swing .down { left: auto; right: 50%; background: var(--pink) }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 18px 0 26px }
+.stat { background: var(--deep); padding: 14px 16px }
+.stat strong { display: block; font: 48px/.9 var(--pixel); color: var(--gold) }
+.stat span { color: var(--soft); font-size: 14px; line-height: 1.3; display: block; margin-top: 6px }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 48px }
+.calllist li { display: flex; align-items: center; gap: 18px; padding: 9px 0; border-bottom: 2px dashed #2c2856 }
+.calllist strong { font: 38px/1 var(--pixel); width: 66px; color: var(--gold) } .calllist a { display: block; font-size: 15px; color: var(--soft) }
+.trust li { display: grid; grid-template-columns: 90px 1fr 140px; align-items: center; gap: 16px; padding: 8px 0 }
+.trust .bar { mask: none; -webkit-mask: none }
+.trust u { position: absolute; top: -5px; width: 6px; height: 26px; margin-left: -3px; background: #fff; box-shadow: 0 0 0 2px #07060f }
+.prose { margin-top: 16px }
+
+.table { margin-top: 14px }
+.table li { display: grid; grid-template-columns: 34px minmax(130px, 240px) 1fr 56px 66px; gap: 12px; align-items: center; min-height: 46px; border-bottom: 2px dashed #2c2856 }
+.table b { text-align: right; font: 26px/1 var(--pixel) } .wins { color: var(--soft) } .pos { font: 26px/1 var(--pixel); color: var(--soft) }
+.table li:nth-child(-n+3) .pos, .table li:nth-child(-n+3) b { color: var(--gold) }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px }
+.people a { display: grid; grid-template-columns: 70px 1fr; align-items: center; min-height: 86px; padding: 10px 14px 10px 0; background: var(--deep); text-decoration: none; border-top: 6px solid }
+.people a:hover, .cars a:hover b { background: #2a2556 }
+.people em { grid-row: span 2; font: 48px/1 var(--pixel); text-align: center } .people b { align-self: end; font: 24px/1 var(--pixel) } .people span { align-self: start; color: var(--soft); font-size: 14px }
+.profile .wrap { display: grid; grid-template-columns: 1.1fr 1fr; align-items: center; gap: 24px }
+.profile .car, .cars .car { background: radial-gradient(#50516a 1px, transparent 1.5px) 0 0 / 8px 8px, var(--asphalt); padding: 20px 14px }
+.form { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 14px 8px }
+.form a { display: block; text-align: center; text-decoration: none }
+.form b { display: grid; place-items: center; height: 48px; font: 30px/1 var(--pixel); background: #2a2556; box-shadow: inset 0 -5px 0 #0004 }
+.form .podium { background: var(--gold); color: #1c1400 } .form .out { background: #3a1a35; color: #ffb3cb; font-size: 24px }
+.form span { display: block; font-size: 13px; line-height: 1.1; margin-top: 6px; color: var(--soft) }
+.duel { margin-bottom: 14px } .duel > div { display: grid; grid-template-columns: auto 1fr auto; gap: 14px; align-items: center } .duel > span { color: var(--soft); font-size: 15px } .duel b { font: 24px/1 var(--pixel) }
+.cars { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 26px 24px }
+.cars a { display: block; text-decoration: none } .cars b { display: block; font: 32px/1 var(--pixel); color: var(--gold); margin: 12px 0 4px } .cars span { display: block; color: var(--soft); font-size: 15px }
+footer { background: var(--deep); border-top: 4px solid var(--line); margin-top: 24px; font-size: 14px; color: var(--soft) }
+footer.band { padding-block: 28px } footer p { max-width: 90ch } footer p:last-child { margin: 0 }
+
+@media (max-width: 1080px) { nav a .icon { display: none } nav a { padding-inline: 12px } }
+@media (max-width: 640px) {
+  .wordmark { padding-top: 44px }
+  nav { display: block; padding-top: 16px } nav a { min-height: 50px; padding-inline: 12px } nav .logo { min-height: 26px } nav .scroll { margin-inline: -16px; padding-inline: 4px }
+  nav .logo[aria-current] { display: none } nav:has(.logo[aria-current]) { padding-top: 0 }
+  .odds button, .odds .heads { grid-template-columns: 1fr 46px 58px 44px; gap: 8px } .odds button .bar, .odds .heads > :nth-child(3) { display: none }
+  .odds.small li > div { grid-template-columns: 1fr 46px 80px }
+  .why li { grid-template-columns: 1fr auto } .swing { grid-row: 2; grid-column: 1 / -1 }
+  .trust li { grid-template-columns: 1fr 1fr; gap: 8px } .trust .bar { grid-row: 2; grid-column: 1 / -1 } .trust li > :last-child { text-align: right }
+  .table li { grid-template-columns: 26px 1fr 48px 60px; gap: 8px } .table .bar { display: none }
+  .profile .wrap { grid-template-columns: 1fr } .list li { grid-template-columns: 62px 1fr } .tag { grid-column: 2 } .tag:empty { display: none }
+  .stats { grid-template-columns: 1fr 1fr } table { font-size: 15px } th, td { padding-right: 10px } th:last-child, td:last-child { display: none }
+  .stat strong { font-size: 40px } .stat { padding-inline: 12px }
+  .calls { grid-template-columns: repeat(3, 1fr); gap: 8px } .calls a { min-height: 62px; padding: 8px; font-size: 18px; letter-spacing: -.02em }
+  .big { font-size: 27px; padding-inline: 10px }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
