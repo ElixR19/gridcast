@@ -69,7 +69,7 @@ npm run dev
 
 The site is static files, so any host works. `vercel.json` has the settings for [Vercel](https://vercel.com): import the repository there and select Deploy.
 
-`.github/workflows/update.yml` fetches new results, predicts again and commits what changed. Vercel publishes each commit. Run it from the Actions tab.
+`.github/workflows/update.yml` fetches new results every morning, and every two hours at weekends. It predicts again and commits what changed, and Vercel publishes each commit. GitHub pauses scheduled workflows after 60 days without activity in a public repository, so check the Actions tab before a new season starts.
 
 ## Each new season
 

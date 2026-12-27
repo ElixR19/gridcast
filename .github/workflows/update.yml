@@ -2,6 +2,9 @@ name: Update the race data
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '20 6 * * *'         # every morning
+    - cron: '20 */2 * * 6,0'     # every two hours at weekends, to catch qualifying and the race
 
 permissions:
   contents: write
