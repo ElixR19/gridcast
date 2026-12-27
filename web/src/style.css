@@ -24,6 +24,7 @@ small { display: block; color: var(--soft); font-size: 14px }
 button, select { font: inherit; color: inherit }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px }
 .loading { padding: 40px 5vw }
+.waiting { min-height: 100vh } /* keeps the footer from jumping when the data arrives */
 .band { padding: 16px max(4vw, 16px) }
 .band:last-of-type { padding-bottom: 48px }
 .wrap { max-width: 1140px; margin: 0 auto }

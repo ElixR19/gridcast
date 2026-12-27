@@ -209,7 +209,7 @@ function Labels({ sim, plan, spot, pick }: { sim: Sim; plan: Layout; spot: Spot 
       }))}
       <span className="depth" style={{ top: plan.pantry.y - plan.pantry.h / 2 - (phone ? 20 : 24) }}>Chance of winning</span>
       {race.rows.map((r, i) => (
-        <button key={r[0]} className="heap" aria-pressed={i === sim.focus} aria-label={`Follow ${farm.drivers[r[0]][1]}`} onClick={() => sim.follow(i)}
+        <button key={r[0]} className="heap" aria-pressed={i === sim.focus} aria-label={`${code(farm.drivers[r[0]][1])}, follow ${farm.drivers[r[0]][1]}`} onClick={() => sim.follow(i)}
           style={{ left: plan.pantry.x - plan.pantry.w / 2 + slot * i, width: slot, top: plan.pantry.y - plan.pantry.h / 2, height: plan.pantry.h }}>
           <span>{code(farm.drivers[r[0]][1])}</span>
           {!phone && chances && chances[i] >= 0.05 && <em>{pct(chances[i])}</em>}

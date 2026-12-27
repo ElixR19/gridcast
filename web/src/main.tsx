@@ -64,7 +64,7 @@ function App() {
       <footer className="band"><div className="wrap">
         <p>Results data from <a href="https://github.com/jolpica/jolpica-f1">Jolpica</a>. Lap times, tyres and track shapes from <a href="https://openf1.org">OpenF1</a>. Both are shared under CC BY-NC-SA 4.0. Updated {new Date(data.updated).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}.</p>
         <p>This website is unofficial and is not associated in any way with the Formula 1 companies. F1, FORMULA ONE, FORMULA 1, FIA FORMULA ONE WORLD CHAMPIONSHIP, GRAND PRIX and related marks are trade marks of Formula One Licensing B.V.</p>
-        <p>Predictions are for fun. Please don't bet on them.</p>
+        <p>Predictions are for fun. Please don't bet on them. <a href="https://github.com/ElixR19/gridcast">See the code on GitHub</a>.</p>
       </div></footer>
     </SiteContext>
   )

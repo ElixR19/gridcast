@@ -136,7 +136,7 @@ def people_and_teams(history, qualifying, sprints, season, teams, entries):
     seats = {e["Driver"]["driverId"]: e["Constructor"]["constructorId"] for e in entries}
     for e in entries:
         info.setdefault(e["Driver"]["driverId"], e["Driver"])
-    for did in {*seats, *results}:
+    for did in dict.fromkeys([*seats, *results]):
         d = info[did]
         best = sorted((float(np.mean(v)), c, len(v)) for c, v in tracks[did].items() if len(v) >= 3)
         drivers[did] = {
@@ -234,7 +234,11 @@ def main():
         "facts": facts.season_facts(history, this_quali, season) + facts.circuit_facts(history),
     }
     OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "site.json").write_text(json.dumps(site, ensure_ascii=False), encoding="utf-8")
+    path = OUT / "site.json"
+    old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    if json.loads(json.dumps(site)) | {"updated": ""} == old | {"updated": ""}:
+        site["updated"] = old["updated"]  # nothing new, so the daily run has nothing to commit
+    path.write_text(json.dumps(site, ensure_ascii=False), encoding="utf-8")
     for s, races in predicted.items():
         done = [r for r in races if not r["upcoming"]]
         if done:

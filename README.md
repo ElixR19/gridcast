@@ -65,10 +65,11 @@ npm test
 npm run dev
 ```
 
-`.github/workflows/update.yml` refreshes the results, predicts again and publishes to GitHub Pages every day, and every two hours at weekends. It is switched off for now. To turn it on, in the repository's settings:
+## Put it online
 
-1. Under Pages, set the source to GitHub Actions. The published site is normally public, even if the repository is private.
-2. Under Secrets and variables > Actions > Variables, add `PUBLISH` with the value `true`.
+The site is static files, so any host works. `vercel.json` has the settings for [Vercel](https://vercel.com): import the repository there and select Deploy.
+
+`.github/workflows/update.yml` fetches new results, predicts again and commits what changed. Vercel publishes each commit. Run it from the Actions tab.
 
 ## Each new season
 

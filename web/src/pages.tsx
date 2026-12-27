@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import {
   daysUntil, longDate, num, pct, shortDate, slug, surname, useJson, useSite,
   type Entry, type Race, type Record_, type Site,
@@ -25,6 +25,10 @@ export function Section({ title, intro, children, tone }: { title: string; intro
 }
 
 export function Head({ title, intro, children }: { title: string; intro?: ReactNode; children?: ReactNode }) {
+  useEffect(() => {
+    document.title = `${title} | Gridcast`
+    return () => { document.title = 'Gridcast race predictions' }
+  }, [title])
   return (
     <header className="band head"><Grandstand />
       <div className="wrap"><h1>{title}</h1>{intro && <p className="intro">{intro}</p>}{children}</div>
@@ -33,7 +37,7 @@ export function Head({ title, intro, children }: { title: string; intro?: ReactN
 }
 
 export function Waiting({ failed }: { failed?: boolean }) {
-  return <div className="band"><p className="wrap panel">{failed ? 'These results did not load. Reload the page to try again.' : 'Loading…'}</p></div>
+  return <div className="band waiting"><p className="wrap panel">{failed ? 'These results did not load. Reload the page to try again.' : 'Loading…'}</p></div>
 }
 
 /* ---------- Home ---------- */
