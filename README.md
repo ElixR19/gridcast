@@ -2,6 +2,8 @@
 
 Race win and pole predictions for motor racing fans, scored after every race. Built like an old arcade racer.
 
+**[Play it here](https://gridcast-nine.vercel.app)**
+
 ![The home page, with a pixel art grandstand and the predicted starting grid](docs/home.png)
 
 **Predictions**
