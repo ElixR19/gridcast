@@ -243,7 +243,8 @@ def main():
         done = [r for r in races if not r["upcoming"]]
         if done:
             (OUT / f"races-{s}.json").write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
-    (OUT / "tracks.json").write_text(json.dumps(tracks.tracks(history, qualifying), ensure_ascii=False), encoding="utf-8")
+    done = [r for races in predicted.values() for r in races if not r["upcoming"]]
+    (OUT / "tracks.json").write_text(json.dumps(tracks.tracks(history, qualifying, done), ensure_ascii=False), encoding="utf-8")
     colony.write(season, coming, OUT)
     print(f"{season} season, next race: {ahead and ahead['race']} {ahead and ahead['date']} -> {OUT}")
 

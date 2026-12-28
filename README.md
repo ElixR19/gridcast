@@ -37,7 +37,9 @@ Race win and pole predictions for motor racing fans, scored after every race. Bu
 | Winner, before the weekend | 6 | 9 (championship leader) |
 | Pole | 4 | 3 (best recent qualifier) |
 
-Settings were chosen on 2022 to 2025, and 2026 was kept back as the test. From 2022 to 2026 the after-qualifying model picked 67 of 115 winners, against 66 for the driver starting first. Its main advantage is better percentages.
+Settings were chosen on 2022 to 2025, and 2026 was kept back as the test. From 2022 to 2026 the after-qualifying model picked 67 of 115 winners, against 66 for the driver starting first. Its main advantage is better percentages. The scorecard also shows this track by track.
+
+The after-qualifying model does not know which track it is predicting. `pipeline/track_check.py` tests three measures of how hard each track is to pass on. None made its chances more accurate on 2022 to 2025, so it still works without one.
 
 `pipeline/compare.py` compares a linear ranking model (Plackett-Luce) with XGBoost on the same inputs. XGBoost won for the race after qualifying, so the site uses it there and the simpler model elsewhere.
 

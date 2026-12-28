@@ -54,9 +54,11 @@ export type LapRace = {
   weather: { air: number | null; track: number | null; rain: boolean }
 }
 export type Shape = [x: number, y: number][]
+type Pick = { id: string; name: string; team: string; won: boolean }
 export type Track = {
   shape: Shape | null; timed: { safety: boolean; rain: boolean; stops: number }[]
   past: { season: number; round: number; race: string; id: string; name: string; team: string; grid: number; laps: number; pole: string | null }[]
+  picks: { season: number; round: number; race: string; model: Pick; first: Pick }[]; moved?: number
 }
 
 export const SiteContext = createContext<Site>(null!)

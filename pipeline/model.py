@@ -82,7 +82,7 @@ class BoostModel(FieldModel):
         race = frame.season * 100 + frame["round"]
         weight = 0.5 ** ((frame.season.max() - frame.season) / self.half_life)
         self.ranker = XGBRanker(objective="rank:pairwise", subsample=0.8, colsample_bytree=0.8,
-                                random_state=0, n_jobs=1, **self.params)
+                                n_jobs=1, **{"random_state": 0, **self.params})
         # Winning counts 3, second 2, third 1, everyone else 0.
         self.ranker.fit(frame[self.features], (4 - frame[order]).clip(lower=0), qid=race,
                         sample_weight=weight.groupby(race).first())

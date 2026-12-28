@@ -5,6 +5,7 @@ import {
 } from './data'
 import { Cabinets } from './arcade'
 import { Car, Grandstand, Icon, StartLights } from './pixels'
+import { TrackByTrack } from './tracks'
 import { Bar, Chip, DriverLink, PointsChart, Reasons, StartingGrid, Stat, Tabs, type Line } from './parts'
 
 const raceLink = (r: { season: number; round: number }) => `#race-${r.season}-${r.round}`
@@ -311,6 +312,7 @@ export function Scorecard({ season }: { season?: number }) {
         <Season season={year} />
         <Shocks season={year} />
       </div></div>
+      <TrackByTrack />
       <Section tone="pink" title="Can you trust the percentages?"
         intro={`If the model says 30%, that should happen about 30% of the time. The solid bar is what the model said and the marker is how often it came true, over ${races} races.`}>
         <ul className="trust">{site.calibration.map(c => (

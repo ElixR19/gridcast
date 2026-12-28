@@ -118,6 +118,8 @@ nav .logo { font: 16px/1 'Press Start 2P', var(--pixel); color: var(--ink); padd
 table { width: 100%; border-collapse: collapse }
 th { text-align: left; font: 19px/1.1 var(--pixel); color: var(--soft); vertical-align: bottom }
 th, td { padding: 10px 16px 10px 0; border-bottom: 2px dashed #2c2856 }
+.keep { margin: 16px 0 }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
 .n { text-align: right; padding-right: 0 }
 
 .odds { margin-top: 8px }
@@ -284,7 +286,7 @@ footer.band { padding-block: 28px } footer p { max-width: 90ch } footer p:last-c
   .odds.sim li > div, .sim .heads { grid-template-columns: 1fr 48px 60px } .sim .bar, .sim .heads > :nth-child(3) { display: none }
   .slots { padding-inline: 4px } .racer { padding: 9px 8px 0 14px } .racer span { font-size: 18px } .racer .car { width: 78% } .slot b { font-size: 18px } .cabinets { grid-template-columns: 1fr }
   .profile .wrap { grid-template-columns: 1fr } .list li { grid-template-columns: 62px 1fr } .tag { grid-column: 2 } .tag:empty { display: none }
-  .stats { grid-template-columns: 1fr 1fr } table { font-size: 15px } th, td { padding-right: 10px } th:last-child, td:last-child { display: none }
+  .stats { grid-template-columns: 1fr 1fr } table { font-size: 15px } th, td { padding-right: 10px } table:not(.keep) :is(th, td):last-child { display: none }
   .tank { padding-inline: 14px } .chamber b { font-size: 13px; white-space: nowrap } .chamber:not(.clue) b { white-space: normal } .chamber:not(.clue) b { font-size: 15px } .depth { font-size: 15px; left: 4px }
   .heap span { writing-mode: vertical-rl; font-size: 14px } .say p { font-size: 21px; min-height: 7.2em } .inspect { min-height: 10em }
   .stat strong { font-size: 40px } .stat { padding-inline: 12px }
